@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14251f">
+<meta name="description" content="Who Am I? The PromiseFrame Bible Quest character-clue adventure.">
+<title>Who Am I? | The PromiseFrame Bible Quest</title>
+<style>
+:root{--forest:#14251f;--forest2:#203a30;--gold:#d6ad69;--cream:#f5f0e5;--paper:#fbf9f4;--ink:#172720;--muted:#68736c;--line:#e7e0d3}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,sans-serif}
+a{color:inherit;text-decoration:none}.top{background:var(--forest);color:white;padding:18px 6vw;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{font-family:Georgia,serif;letter-spacing:.13em;font-size:14px}.brand span{display:block;color:#d8c49e;font:10px Arial,sans-serif;letter-spacing:.28em;margin-top:4px}
+.back{font-size:12px;color:#ead4aa;border:1px solid #718074;padding:10px 14px}
+.hero{background:linear-gradient(120deg,#14251f,#294537);color:white;text-align:center;padding:55px 20px 48px;position:relative;overflow:hidden}
+.hero:after{content:"✦";position:absolute;right:12%;top:18px;font-size:54px;color:#d6ad69;opacity:.35}
+.kicker{color:#d9bc87;font-size:10px;letter-spacing:.25em;font-weight:bold}
+h1{font:500 clamp(36px,6vw,58px) Georgia,serif;margin:14px 0 10px}h1 em{font-style:normal;color:#e0c28e}
+.hero p{max-width:620px;margin:0 auto;color:#d6dfd8;line-height:1.7;font-size:14px}
+main{max-width:900px;margin:0 auto;padding:34px 18px 70px}
+.panel{background:white;border:1px solid var(--line);box-shadow:0 12px 35px #1b30200c;padding:clamp(20px,4vw,34px);margin:0 auto 20px}
+.setup{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:15px}
+label{font-size:12px;font-weight:bold;color:#647168}select{display:block;margin-top:7px;padding:12px 36px 12px 12px;border:1px solid #d8d1c4;background:#fff;color:var(--ink);font-size:14px;border-radius:0;min-width:220px}
+.pill{font-size:11px;letter-spacing:.08em;color:#876b3f;background:#f5efdf;padding:9px 12px}
+.progress-wrap{margin:22px 0 8px;display:flex;justify-content:space-between;color:#788178;font-size:11px}
+.progress{height:6px;background:#eee9df;overflow:hidden}.bar{height:100%;width:0;background:var(--gold);transition:width .3s}
+.question-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.question-head span{font-size:10px;letter-spacing:.14em;color:#9a7745;font-weight:bold}
+.clue-count{font-size:11px;color:#788178}
+.clue-box{background:#f5f1e8;border-left:3px solid var(--gold);padding:20px;margin:14px 0}
+.clue-box p{font:20px/1.5 Georgia,serif;margin:0;color:#26382e}
+.prompt{font-size:12px;color:#758078;margin:18px 0 12px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.answer{border:1px solid #e2ddd2;background:#fff;padding:15px;text-align:left;font-size:14px;color:var(--ink);cursor:pointer;transition:.15s;min-height:54px}
+.answer:hover:not(:disabled){border-color:#b18a50;background:#fbf7ed}.answer:disabled{cursor:default;opacity:1}
+.answer.correct{border-color:#528263;background:#edf5ee}.answer.wrong{border-color:#b56b5e;background:#fbefec}
+.feedback{display:none;margin-top:18px;padding:17px;background:#f3f0e8;line-height:1.65;font-size:13px}.feedback.show{display:block}.feedback strong{font-family:Georgia,serif;font-size:18px;display:block;margin-bottom:6px}
+.reference{display:inline-block;margin-top:9px;color:#876b3f;font-weight:bold}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{border:0;padding:13px 18px;background:var(--forest);color:white;font-weight:bold;font-size:12px;cursor:pointer}.btn.secondary{background:#eee8dc;color:#344238}.btn:disabled{opacity:.45;cursor:not-allowed}
+.status{display:flex;gap:20px;flex-wrap:wrap;color:#69756d;font-size:12px;margin-top:18px}
+.status b{color:#26382e}.end{text-align:center;display:none}.end.show{display:block}.end h2{font:34px Georgia,serif;margin:8px 0 12px}.end p{line-height:1.7;color:#68736c}.score{font:42px Georgia,serif;color:#947044;margin:15px}
+footer{text-align:center;padding:24px;color:#89928b;font-size:10px;letter-spacing:.08em}
+@media(max-width:600px){.top{padding:15px 5vw}.answers{grid-template-columns:1fr}.hero{padding:44px 20px}.setup{align-items:flex-start}select{min-width:0;width:100%}.setup label{width:100%}}
+</style>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="index.html">PROMISEFRAME<span>BIBLE QUEST</span></a>
+<a class="back" href="index.html">← Back to home</a>
+</header>
+<section class="hero">
+<div class="kicker">THE BIBLE CHARACTER CHALLENGE</div>
+<h1>Who <em>Am I?</em></h1>
+<p>Follow the clues, connect the details and discover the Bible character. Think carefully, choose your answer and learn from the Scriptures.</p>
+</section>
+<main>
+<section class="panel setup">
+<label for="level">Choose your quest level
+<select id="level">
+<option>Young Explorers</option><option>Bible Adventurers</option><option>Scripture Detectives</option><option>Bible Scholars</option><option>Master Explorers</option>
+</select></label>
+<span class="pill">5 QUESTIONS · 4 ANSWERS EACH</span>
+</section>
+<section class="panel" id="gamePanel">
+<div class="question-head"><span id="questionLabel">CHALLENGE 01</span><span class="clue-count" id="questionCount">Question 1 of 5</span></div>
+<div class="progress-wrap"><span>YOUR ADVENTURE</span><span id="progressText">0% complete</span></div><div class="progress"><div class="bar" id="progressBar"></div></div>
+<div class="clue-box"><p id="clue">I was a shepherd. I faced a giant who challenged the army of Israel. Who am I?</p></div>
+<p class="prompt">Who is the Bible character?</p>
+<div class="answers" id="answers"></div>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+<div class="actions"><button class="btn secondary" id="hintBtn">Reveal another clue</button><button class="btn" id="nextBtn" disabled>Next question →</button></div>
+<div class="status"><span>⭐ Score: <b id="score">0</b></span><span>💡 Hints used: <b id="hints">0</b></span></div>
+</section>
+<section class="panel end" id="endPanel">
+<div class="kicker">QUEST COMPLETE</div><h2>Well done, explorer!</h2><div class="score" id="finalScore">0 / 5</div>
+<p id="endMessage">You have completed this character challenge.</p>
+<p id="levelResult"></p>
+<div class="actions" style="justify-content:center"><button class="btn" id="restartBtn">Play again ↻</button><a class="btn secondary" href="index.html">Return home</a></div>
+</section>
+</main>
+<footer>PROMISEFRAME STUDIOS · BIBLICAL STORIES. BROUGHT TO LIFE.</footer>
+<script>
+const banks = {
+"Young Explorers":[
+{clues:["I was a shepherd.","I faced Goliath, a giant who challenged Israel.","I later became king of Israel."],options:["Solomon","David","Saul","Samuel"],answer:"David",why:"David was a shepherd before he fought Goliath. He later became king over Israel.",ref:"1 Samuel 17; 2 Samuel 5:3"},
+{clues:["God told me to build a large boat.","I obeyed when God warned me about a flood.","My family and animals entered the ark."],options:["Abraham","Moses","Noah","Jonah"],answer:"Noah",why:"Noah obeyed God's instructions and built the ark before the flood.",ref:"Genesis 6:13–22; 7:1–5"},
+{clues:["I was swallowed by a great fish.","I prayed to God from inside the fish.","God sent me to preach to Nineveh."],options:["Jonah","Elijah","Peter","Isaiah"],answer:"Jonah",why:"Jonah was inside the great fish for three days and three nights before being brought out.",ref:"Jonah 1:17; 2:1–10; 3:1–3"},
+{clues:["I was placed in a basket as a baby.","I grew up in Pharaoh's household.","God called me to lead Israel out of Egypt."],options:["Joshua","Aaron","Joseph","Moses"],answer:"Moses",why:"Moses was rescued from the Nile and later led the Israelites out of Egypt.",ref:"Exodus 2:1–10; 3:1–10"},
+{clues:["An angel told me I would have a son.","I was the mother of Jesus.","I praised God when I visited Elizabeth."],options:["Martha","Mary","Elizabeth","Anna"],answer:"Mary",why:"Mary was chosen to be the mother of Jesus and praised God in her song.",ref:"Luke 1:26–38, 46–55"}
+],
+"Bible Adventurers":[
+{clues:["I interpreted dreams while in Egypt.","My brothers had sold me into slavery.","I became second in authority to Pharaoh."],options:["Joseph","Daniel","Moses","Nehemiah"],answer:"Joseph",why:"Joseph interpreted Pharaoh's dreams and was placed over Egypt, second only to Pharaoh.",ref:"Genesis 37:28; 41:14–41"},
+{clues:["I was a queen who approached a king at great personal risk.","I helped save my people from destruction.","My cousin Mordecai encouraged me."],options:["Ruth","Deborah","Esther","Abigail"],answer:"Esther",why:"Esther became queen and courageously approached King Ahasuerus to plead for her people.",ref:"Esther 2:17; 4:13–16; 5:1–3"},
+{clues:["I was a judge and prophetess in Israel.","Barak was told to gather an army with my encouragement.","A victory song is recorded in my story."],options:["Hannah","Deborah","Miriam","Huldah"],answer:"Deborah",why:"Deborah judged Israel, and she and Barak sang after the victory over Sisera's forces.",ref:"Judges 4:4–10; 5:1"},
+{clues:["I was a tax collector.","I climbed a tree because I wanted to see Jesus.","Jesus came to stay at my house."],options:["Nicodemus","Zacchaeus","Matthew","Bartimaeus"],answer:"Zacchaeus",why:"Zacchaeus was a chief tax collector in Jericho and climbed a sycamore tree to see Jesus.",ref:"Luke 19:1–10"},
+{clues:["I was a young shepherd when Samuel anointed me.","I played the harp for King Saul.","I became known for trusting God when facing Goliath."],options:["Jonathan","David","Absalom","Solomon"],answer:"David",why:"David served Saul with music and later faced Goliath, trusting in the Lord.",ref:"1 Samuel 16:11–23; 17:32–50"}
+],
+"Scripture Detectives":[
+{clues:["I was a Moabite woman.","I chose to stay with Naomi and her people.","I became the great-grandmother of David."],options:["Rahab","Ruth","Orpah","Bathsheba"],answer:"Ruth",why:"Ruth remained loyal to Naomi, married Boaz, and became an ancestor of David.",ref:"Ruth 1:16–17; 4:13–17"},
+{clues:["I was a prophet who challenged the prophets of Baal.","God answered by fire on Mount Carmel.","I later heard God's voice in a gentle whisper."],options:["Elisha","Isaiah","Elijah","Jeremiah"],answer:"Elijah",why:"Elijah confronted the prophets of Baal on Mount Carmel; later, at Horeb, he encountered the Lord in a quiet, gentle voice.",ref:"1 Kings 18:20–39; 19:11–13"},
+{clues:["I was a Jewish exile serving in a foreign empire.","I continued praying despite a royal decree.","I was thrown into a den of lions and protected."],options:["Ezekiel","Daniel","Ezra","Nehemiah"],answer:"Daniel",why:"Daniel continued praying to God and was protected in the lions' den.",ref:"Daniel 6:6–23"},
+{clues:["I was a Pharisee and a ruler of the Jews.","I came to Jesus at night.","Jesus spoke to me about being born again."],options:["Joseph of Arimathea","Gamaliel","Nicodemus","Simon"],answer:"Nicodemus",why:"Nicodemus came to Jesus by night, and Jesus taught him about being born of the Spirit.",ref:"John 3:1–8"},
+{clues:["I was a disciple from Cyprus.","I sold a field and brought the money to the apostles.","The apostles called me Barnabas."],options:["Silas","Philip","Barnabas","Mark"],answer:"Barnabas",why:"The apostles gave Joseph, a Levite from Cyprus, the name Barnabas. He sold a field and laid the money at their feet.",ref:"Acts 4:36–37"}
+],
+"Bible Scholars":[
+{clues:["I was a priest in Shiloh.","My mother prayed for a son and later brought me to serve the Lord.","I anointed both Saul and David as kings."],options:["Eli","Samuel","Nathan","Zadok"],answer:"Samuel",why:"Samuel served under Eli as a boy and later anointed Saul and David.",ref:"1 Samuel 1:24–28; 10:1; 16:1–13"},
+{clues:["I was a Gentile centurion in Caesarea.","An angel directed me to send for Peter.","The Holy Spirit came upon my household as Peter preached."],options:["Jairus","Cornelius","Sergius Paulus","The Ethiopian official"],answer:"Cornelius",why:"Cornelius was a centurion whose household heard Peter's message and received the Holy Spirit.",ref:"Acts 10:1–48"},
+{clues:["I was a prophet sent to anoint Jehu.","I delivered a message of judgment to the house of Ahab.","My identity is not given by name in the account."],options:["Elisha","A son of the prophets","Micaiah","Gad"],answer:"A son of the prophets",why:"The account says Elisha sent one of the sons of the prophets to anoint Jehu; the young prophet is not named.",ref:"2 Kings 9:1–10"},
+{clues:["I was a tentmaker and a fellow worker of Paul.","I instructed Apollos more accurately in the way of God together with Priscilla.","I am mentioned in Paul's greetings."],options:["Tychicus","Aquila","Crispus","Titus"],answer:"Aquila",why:"Aquila and Priscilla took Apollos aside and explained the way of God more accurately.",ref:"Acts 18:2–3, 24–26"},
+{clues:["I was a prophet in Jerusalem during the reign of Josiah.","I confirmed the judgment written in the discovered book of the Law.","I was consulted by the king's delegation."],options:["Huldah","Deborah","Anna","Miriam"],answer:"Huldah",why:"Huldah the prophetess gave the Lord's message to the delegation sent by King Josiah.",ref:"2 Kings 22:14–20"}
+],
+"Master Explorers":[
+{clues:["I was a priest and scribe who came from Babylon to Jerusalem.","I had prepared my heart to seek, do and teach the Law of the Lord.","I taught the people the Law after the return from exile."],options:["Nehemiah","Ezra","Zerubbabel","Jeshua"],answer:"Ezra",why:"Ezra was a skilled scribe who devoted himself to studying, practising and teaching the Law of the Lord.",ref:"Ezra 7:6, 10; Nehemiah 8:1–8"},
+{clues:["I was a prophet from Moresheth.","I spoke of a ruler coming from Bethlehem Ephrathah.","My prophecy is quoted by chief priests and scribes in Matthew's account."],options:["Amos","Zechariah","Micah","Malachi"],answer:"Micah",why:"Micah 5:2 speaks of a ruler coming from Bethlehem Ephrathah; the passage is cited in Matthew 2:5–6.",ref:"Micah 5:2; Matthew 2:5–6"},
+{clues:["I was a judge whose vow involved my daughter.","The account records that I led Israel against the Ammonites.","My story raises difficult questions about vows and faithfulness."],options:["Gideon","Jephthah","Samson","Othniel"],answer:"Jephthah",why:"Jephthah led Israel against the Ammonites. Judges 11 records his vow and its tragic consequences.",ref:"Judges 11:1–40"},
+{clues:["I was a co-worker of Paul, described as a physician.","I accompanied Paul on parts of his journeys.","The opening of Acts uses the first-person plural in travel sections."],options:["Luke","Mark","Aristarchus","Timothy"],answer:"Luke",why:"Colossians identifies Luke as the beloved physician; several Acts travel sections use 'we' narration.",ref:"Colossians 4:14; Acts 16:10–17"},
+{clues:["I was a king of Judah who received a sign involving a shadow moving backward.","Isaiah delivered God's message to me when I was ill.","Fifteen years were added to my life."],options:["Josiah","Uzziah","Hezekiah","Manasseh"],answer:"Hezekiah",why:"Hezekiah prayed when ill, and God promised to add fifteen years to his life; the sign involved the shadow on the steps.",ref:"2 Kings 20:1–11; Isaiah 38:1–8"}
+]
+};
+let questions=[],index=0,score=0,hints=0,usedHint=false,answered=false;
+const $=id=>document.getElementById(id);
+const levelSelect=$("level");
+try{const saved=localStorage.getItem("promiseFrameQuestLevel");if(saved&&banks[saved])levelSelect.value=saved}catch(e){}
+function start(){questions=banks[levelSelect.value];index=0;score=0;hints=0;$("score").textContent=score;$("hints").textContent=hints;$("gamePanel").style.display="block";$("endPanel").classList.remove("show");render()}
+function render(){answered=false;usedHint=false;const q=questions[index];$("questionLabel").textContent=`CHALLENGE ${String(index+1).padStart(2,"0")}`;$("questionCount").textContent=`Question ${index+1} of ${questions.length}`;$("progressText").textContent=`${Math.round(index/questions.length*100)}% complete`;$("progressBar").style.width=`${index/questions.length*100}%`;$("clue").textContent=q.clues[0];$("answers").innerHTML="";$("feedback").classList.remove("show");$("feedback").innerHTML="";$("hintBtn").disabled=false;$("hintBtn").textContent="Reveal another clue";$("nextBtn").disabled=true;$("nextBtn").textContent=index===questions.length-1?"See my result →":"Next question →";q.options.forEach(option=>{const b=document.createElement("button");b.className="answer";b.textContent=option;b.addEventListener("click",()=>choose(option,b));$("answers").appendChild(b)})}
+function choose(choice,button){if(answered)return;answered=true;const q=questions[index];const correct=choice===q.answer;if(correct){score++;$("score").textContent=score;button.classList.add("correct")}else{button.classList.add("wrong");[...$("answers").children].forEach(b=>{if(b.textContent===q.answer)b.classList.add("correct")})}
+[...$("answers").children].forEach(b=>b.disabled=true);$("feedback").innerHTML=`<strong>${correct?"That's right! Well done!":"Good try, explorer!"}</strong>${correct?`You identified ${q.answer}. `:`The correct answer is ${q.answer}. `}${q.why}<br><span class="reference">📖 ${q.ref}</span>`;$("feedback").classList.add("show");$("hintBtn").disabled=true;$("nextBtn").disabled=false}
+function hint(){if(usedHint||answered)return;const q=questions[index];if(q.clues.length>1){usedHint=true;hints++;$("hints").textContent=hints;$("clue").textContent=q.clues.slice(0,Math.min(hints+1,q.clues.length)).join(" ");if(hints+1>=q.clues.length)$("hintBtn").disabled=true}else{$("hintBtn").disabled=true}}
+function next(){if(!answered)return;index++;if(index<questions.length){render();return}$("gamePanel").style.display="none";$("endPanel").classList.add("show");$("progressBar").style.width="100%";$("progressText").textContent="100% complete";$("finalScore").textContent=`${score} / ${questions.length}`;$("endMessage").textContent=score===5?"An excellent result! You identified every character.":score>=3?"Well done! You are building your Bible knowledge.":"Every challenge is a chance to learn. Explore the Scripture references and try again.";$("levelResult").textContent=`Level completed: ${levelSelect.value}. Hints used: ${hints}.`}
+$("hintBtn").addEventListener("click",hint);$("nextBtn").addEventListener("click",next);$("restartBtn").addEventListener("click",start);levelSelect.addEventListener("change",()=>{try{localStorage.setItem("promiseFrameQuestLevel",levelSelect.value)}catch(e){}start()});start();
+</script>
+</body>
+</html>
