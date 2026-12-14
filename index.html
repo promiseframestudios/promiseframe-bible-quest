@@ -26,7 +26,6 @@
         <a class="nav-cta" href="#adventures">Begin your quest <span>↗</span></a>
       </nav>
     </header>
-
     <main id="home">
       <section class="hero">
         <div class="hero-art" aria-hidden="true">
@@ -46,7 +45,6 @@
         </div>
         <div class="hero-bottom"><span>EXPLORE</span><span class="scroll-line"></span><span>DISCOVER · SOLVE · LEARN</span></div>
       </section>
-
       <section class="intro section-wrap">
         <p class="eyebrow dark">WELCOME, QUEST EXPLORER</p>
         <h2>One great Book. <em>Countless discoveries.</em></h2>
@@ -58,18 +56,17 @@
         </div>
         <p class="all-ages">A child should find adventure. A teenager should find discovery. An adult should find depth. <b>And everyone should find something meaningful in God's Word.</b></p>
       </section>
-
       <section class="adventures section-wrap" id="adventures">
         <div class="section-heading">
           <div><p class="eyebrow dark">CHOOSE YOUR ADVENTURE</p><h2>Five paths. <em>One great quest.</em></h2></div>
           <p>Choose a path and get ready to put your Bible knowledge, observation and wisdom to the test.</p>
         </div>
         <div class="adventure-grid">
-          <article class="adventure-card card-amber">
+          <a class="adventure-card card-amber" id="whoAmICard" href="who-am-i.html">
             <div class="card-symbol">?</div><span class="card-index">01 / CHARACTER CLUES</span>
             <h3>Who Am I?</h3><p>Follow the clues. Connect the details. Can you identify the Bible character?</p>
-            <span class="card-status">ADVENTURE IN PREPARATION</span>
-          </article>
+            <span class="card-status">PLAY NOW →</span>
+          </a>
           <article class="adventure-card card-blue">
             <div class="card-symbol">⌕</div><span class="card-index">02 / OBSERVATION CHALLENGE</span>
             <h3>The Missing Piece</h3><p>Look closely at the scene. Find the object, detail or clue that doesn't belong.</p>
@@ -98,7 +95,6 @@
           </article>
         </div>
       </section>
-
       <section class="levels section-wrap" id="levels">
         <div class="section-heading">
           <div><p class="eyebrow dark">FIND YOUR STARTING POINT</p><h2>Choose your <em>quest level.</em></h2></div>
@@ -112,8 +108,10 @@
           <button class="level-option" data-level="Master Explorers"><span class="level-gem">✺</span><span><strong>Master Explorers</strong><small>Take on the most demanding challenges</small></span><span class="level-arrow">→</span></button>
         </div>
         <div class="level-confirm" id="levelConfirm" aria-live="polite">Your selected level: <strong>Young Explorers</strong></div>
+        <div style="text-align:center;margin-top:26px">
+          <a class="button button-dark" id="startSelectedQuest" href="who-am-i.html?level=Young%20Explorers">Play WHO AM I? at this level →</a>
+        </div>
       </section>
-
       <section class="how-section" id="how-to-play">
         <div class="how-inner">
           <div><p class="eyebrow">YOUR QUEST, YOUR PACE</p><h2>How to <em>play.</em></h2><p class="how-copy">Every adventure is designed to help you enjoy the process of discovering God's Word. Take your time, think carefully and use your Bible along the way.</p></div>
@@ -125,16 +123,14 @@
           </div>
         </div>
       </section>
-
       <section class="closing section-wrap">
         <span class="closing-star">✦</span>
         <p class="eyebrow dark">PROMISEFRAME STUDIOS PRESENTS</p>
         <h2>Explore. Discover. Solve.<br><em>Learn God's Word.</em></h2>
-        <p>The adventure is being prepared. Come back soon for the first quest!</p>
+        <p>The adventure is being prepared. Come back soon for the next quest!</p>
         <a class="button button-dark" href="#home">Back to the beginning ↑</a>
       </section>
     </main>
-
     <footer class="site-footer">
       <a class="footer-brand" href="#home">PROMISEFRAME <span>BIBLE QUEST</span></a>
       <p>Created by PromiseFrame Studios</p>
