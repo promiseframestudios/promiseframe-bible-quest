@@ -1,6 +1,6 @@
 // PromiseFrame Bible Quest — homepage interactions
 
-const levelButtons = document.querySelectorAll(".level-button");
+const levelButtons = document.querySelectorAll(".level-option");
 const levelConfirm = document.getElementById("levelConfirm");
 const startSelectedQuest = document.getElementById("startSelectedQuest");
 const whoAmICard = document.getElementById("whoAmICard");
@@ -13,7 +13,8 @@ function selectLevel(level) {
   });
 
   if (levelConfirm) {
-    levelConfirm.textContent = `Your selected level: ${level}`;
+    levelConfirm.innerHTML =
+      `Your selected level: <strong>${level}</strong>`;
   }
 
   const gameUrl = `who-am-i.html?level=${encodeURIComponent(level)}`;
@@ -25,32 +26,43 @@ function selectLevel(level) {
 }
 
 levelButtons.forEach((button) => {
-  button.addEventListener("click", () => selectLevel(button.dataset.level));
+  button.addEventListener("click", () => {
+    selectLevel(button.dataset.level);
+  });
 });
 
 const savedLevel = localStorage.getItem("promiseFrameQuestLevel");
-const validLevels = Array.from(levelButtons).map((button) => button.dataset.level);
-const initialLevel = validLevels.includes(savedLevel) ? savedLevel : "Young Explorers";
+const validLevels = Array.from(levelButtons).map(
+  (button) => button.dataset.level
+);
+
+const initialLevel = validLevels.includes(savedLevel)
+  ? savedLevel
+  : "Young Explorers";
+
 selectLevel(initialLevel);
 
 // Mobile navigation
-const menuToggle = document.querySelector(".menu-toggle");
-const navLinks = document.querySelector(".nav-links");
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
 
-if (menuToggle && navLinks) {
+if (menuToggle && mainNav) {
   menuToggle.addEventListener("click", () => {
-    const isOpen = navLinks.classList.toggle("open");
+    const isOpen = mainNav.classList.toggle("open");
     menuToggle.setAttribute("aria-expanded", String(isOpen));
   });
 
-  navLinks.querySelectorAll("a").forEach((link) => {
+  mainNav.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => {
-      navLinks.classList.remove("open");
+      mainNav.classList.remove("open");
       menuToggle.setAttribute("aria-expanded", "false");
     });
   });
 }
 
-// Keep the footer year current.
+// Keep the footer year current
 const yearElement = document.getElementById("year");
-if (yearElement) yearElement.textContent = new Date().getFullYear();
+
+if (yearElement) {
+  yearElement.textContent = new Date().getFullYear();
+}
