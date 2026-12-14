@@ -1,38 +1,56 @@
-const menuToggle = document.getElementById("menuToggle");
-const mainNav = document.getElementById("mainNav");
+// PromiseFrame Bible Quest — homepage interactions
 
-menuToggle.addEventListener("click", () => {
-  const isOpen = mainNav.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-  menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
-});
-
-mainNav.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => {
-    mainNav.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
-  });
-});
-
-const levelButtons = document.querySelectorAll(".level-option");
+const levelButtons = document.querySelectorAll(".level-button");
 const levelConfirm = document.getElementById("levelConfirm");
+const startSelectedQuest = document.getElementById("startSelectedQuest");
+const whoAmICard = document.getElementById("whoAmICard");
 
-levelButtons.forEach(button => {
-  button.addEventListener("click", () => {
-    levelButtons.forEach(item => item.classList.remove("selected"));
-    button.classList.add("selected");
-    const level = button.dataset.level;
-    levelConfirm.innerHTML = `Your selected level: <strong>${level}</strong>`;
-    try { localStorage.setItem("promiseFrameQuestLevel", level); } catch (error) {}
+function selectLevel(level) {
+  levelButtons.forEach((button) => {
+    const isSelected = button.dataset.level === level;
+    button.classList.toggle("selected", isSelected);
+    button.setAttribute("aria-pressed", String(isSelected));
   });
+
+  if (levelConfirm) {
+    levelConfirm.textContent = `Your selected level: ${level}`;
+  }
+
+  const gameUrl = `who-am-i.html?level=${encodeURIComponent(level)}`;
+
+  if (startSelectedQuest) startSelectedQuest.href = gameUrl;
+  if (whoAmICard) whoAmICard.href = gameUrl;
+
+  localStorage.setItem("promiseFrameQuestLevel", level);
+}
+
+levelButtons.forEach((button) => {
+  button.addEventListener("click", () => selectLevel(button.dataset.level));
 });
 
-try {
-  const savedLevel = localStorage.getItem("promiseFrameQuestLevel");
-  if (savedLevel) {
-    const savedButton = [...levelButtons].find(button => button.dataset.level === savedLevel);
-    if (savedButton) savedButton.click();
-  }
-} catch (error) {}
+const savedLevel = localStorage.getItem("promiseFrameQuestLevel");
+const validLevels = Array.from(levelButtons).map((button) => button.dataset.level);
+const initialLevel = validLevels.includes(savedLevel) ? savedLevel : "Young Explorers";
+selectLevel(initialLevel);
 
-document.getElementById("year").textContent = new Date().getFullYear();
+// Mobile navigation
+const menuToggle = document.querySelector(".menu-toggle");
+const navLinks = document.querySelector(".nav-links");
+
+if (menuToggle && navLinks) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  navLinks.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+}
+
+// Keep the footer year current.
+const yearElement = document.getElementById("year");
+if (yearElement) yearElement.textContent = new Date().getFullYear();
